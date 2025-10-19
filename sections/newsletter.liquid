@@ -1,0 +1,134 @@
+{% comment %}
+  Newsletter signup section
+{% endcomment %}
+
+{%- liquid
+  assign heading = section.settings.heading | default: 'Stay Updated'
+  assign subheading = section.settings.subheading | default: 'Subscribe to our newsletter for the latest updates and exclusive offers.'
+  assign background_color = section.settings.background_color | default: 'bg-gray-50'
+  assign text_color = section.settings.text_color | default: 'text-gray-900'
+  assign button_text = section.settings.button_text | default: 'Subscribe'
+  assign placeholder_text = section.settings.placeholder_text | default: 'Enter your email'
+-%}
+
+<section class="newsletter {{ background_color }} py-16">
+  <div class="container mx-auto px-4">
+    <div class="max-w-2xl mx-auto text-center">
+      {% if heading != blank %}
+        <h2 class="text-3xl md:text-4xl font-bold {{ text_color }} mb-4">
+          {{ heading }}
+        </h2>
+      {% endif %}
+
+      {% if subheading != blank %}
+        <p class="text-lg {{ text_color | replace: 'text-gray-900', 'text-gray-600' }} mb-8">
+          {{ subheading }}
+        </p>
+      {% endif %}
+
+      <form class="newsletter-form" action="{{ routes.cart_url }}" method="post">
+        <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+          <input
+            type="email"
+            name="contact[email]"
+            placeholder="{{ placeholder_text }}"
+            class="flex-1 px-4 py-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+            required
+            aria-label="{{ placeholder_text }}"
+          >
+          <button
+            type="submit"
+            class="button button--primary px-8 py-3 font-medium"
+          >
+            {{ button_text }}
+          </button>
+        </div>
+
+        <p class="text-sm text-gray-500 mt-4">We respect your privacy. Unsubscribe at any time.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Stay Updated"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Subscribe to our newsletter for the latest updates and exclusive offers."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Subscribe"
+    },
+    {
+      "type": "text",
+      "id": "placeholder_text",
+      "label": "Placeholder text",
+      "default": "Enter your email"
+    },
+    {
+      "type": "select",
+      "id": "background_color",
+      "label": "Background color",
+      "options": [
+        {
+          "value": "bg-gray-50",
+          "label": "Light Gray"
+        },
+        {
+          "value": "bg-primary-50",
+          "label": "Light Primary"
+        },
+        {
+          "value": "bg-primary-600",
+          "label": "Primary"
+        },
+        {
+          "value": "bg-gray-900",
+          "label": "Dark"
+        }
+      ],
+      "default": "bg-gray-50"
+    },
+    {
+      "type": "select",
+      "id": "text_color",
+      "label": "Text color",
+      "options": [
+        {
+          "value": "text-gray-900",
+          "label": "Dark"
+        },
+        {
+          "value": "text-white",
+          "label": "White"
+        },
+        {
+          "value": "text-primary-900",
+          "label": "Primary Dark"
+        }
+      ],
+      "default": "text-gray-900"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

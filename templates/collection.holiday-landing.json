@@ -1,0 +1,65 @@
+{
+  "sections": {
+    "hero_slider": {
+      "type": "hero-slider",
+      "settings": {
+        "autoplay": true,
+        "autoplay_delay": 5000,
+        "show_dots": true,
+        "show_arrows": true
+      }
+    },
+    "featured_products": {
+      "type": "featured-products",
+      "settings": {
+        "heading": "Holiday Specials",
+        "subheading": "Celebrate every season with our festive collections",
+        "collection": "holiday",
+        "products_to_show": 8,
+        "show_vendor": false,
+        "show_rating": true
+      }
+    },
+    "featured_subcollections": {
+      "type": "featured-collections",
+      "settings": {
+        "heading": "Holiday Categories",
+        "subheading": "Find the perfect items for every celebration",
+        "collections": [
+          "christmas",
+          "thanksgiving",
+          "halloween",
+          "valentines-day"
+        ],
+        "products_per_collection": 4
+      }
+    },
+    "best_sellers": {
+      "type": "featured-products",
+      "settings": {
+        "heading": "Popular Holiday Items",
+        "subheading": "Our most loved seasonal products",
+        "collection": "holiday-best-sellers",
+        "products_to_show": 6,
+        "show_vendor": false,
+        "show_rating": true
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Stay Festive",
+        "subheading": "Get early access to holiday collections and exclusive deals",
+        "background_color": "bg-green-50",
+        "text_color": "text-green-900"
+      }
+    }
+  },
+  "order": [
+    "hero_slider",
+    "featured_products",
+    "featured_subcollections",
+    "best_sellers",
+    "newsletter"
+  ]
+}

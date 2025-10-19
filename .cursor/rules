@@ -1,0 +1,54 @@
+# SantanaPier Theme Development Rules
+
+## Code Quality
+
+- Always use TypeScript for JavaScript functionality
+- Write semantic HTML with proper ARIA labels
+- Use Tailwind CSS utility classes consistently
+- Follow Shopify Liquid best practices
+- Include comprehensive comments for complex logic
+
+## File Organization
+
+- Keep TypeScript source files in `src/assets/`
+- Compiled assets go in `assets/` (auto-generated)
+- Use descriptive, kebab-case file names
+- Group related functionality together
+
+## Accessibility Requirements
+
+- All interactive elements must be keyboard accessible
+- Use proper ARIA labels and roles
+- Ensure color contrast meets WCAG 2.1 AA standards
+- Test with screen readers
+- Include skip links for main content
+
+## Performance Standards
+
+- Lazy load images and non-critical resources
+- Minimize JavaScript bundle size
+- Use responsive images with srcset
+- Target 90+ Lighthouse scores
+- Optimize for Core Web Vitals
+
+## Collection Templates
+
+- Follow the established naming convention
+- Top-level collections need landing, all, and subcollection templates
+- Include proper filtering and sorting functionality
+- Maintain consistent UI across all collection types
+
+## Testing Requirements
+
+- Test on mobile devices first
+- Verify accessibility compliance
+- Check cross-browser compatibility
+- Validate HTML and CSS
+- Test all interactive functionality
+
+## Documentation
+
+- Update README for new features
+- Document complex functionality
+- Keep requirements up to date
+- Include setup instructions for new dependencies

@@ -1,0 +1,132 @@
+{% comment %}
+  Collection header section with image and description
+{% endcomment %}
+
+{%- liquid
+  assign show_image = section.settings.show_collection_image
+  assign show_description = section.settings.show_collection_description
+  assign image_height = section.settings.collection_image_height | default: 'medium'
+-%}
+
+<section class="collection-header {% if show_image and collection.image %}collection-header--with-image{% endif %}">
+  {% if show_image and collection.image %}
+    <div class="collection-header-image relative overflow-hidden {{ image_height }}">
+      <img
+        src="{{ collection.image | image_url: width: 1920, height: 400 }}"
+        srcset="
+          {{ collection.image | image_url: width: 768 }} 768w,
+          {{ collection.image | image_url: width: 1024 }} 1024w,
+          {{ collection.image | image_url: width: 1920 }} 1920w
+        "
+        sizes="(max-width: 768px) 768px, (max-width: 1024px) 1024px, 1920px"
+        alt="{{ collection.image.alt | escape }}"
+        class="w-full h-full object-cover"
+      >
+
+      <!-- Overlay -->
+      <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+
+      <!-- Content -->
+      <div class="absolute inset-0 flex items-center">
+        <div class="container mx-auto px-4">
+          <div class="max-w-3xl">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
+              {{ collection.title }}
+            </h1>
+            {% if show_description and collection.description != blank %}
+              <div class="text-lg md:text-xl text-white opacity-90 prose prose-invert max-w-none">
+                {{ collection.description }}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <!-- Header without image -->
+    <div class="collection-header-simple bg-gray-50 py-12">
+      <div class="container mx-auto px-4">
+        <div class="max-w-3xl">
+          <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+            {{ collection.title }}
+          </h1>
+          {% if show_description and collection.description != blank %}
+            <div class="text-lg text-gray-600 prose max-w-none">
+              {{ collection.description }}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</section>
+
+<style>
+  .collection-header-image.small {
+    height: 200px;
+  }
+
+  .collection-header-image.medium {
+    height: 300px;
+  }
+
+  .collection-header-image.large {
+    height: 400px;
+  }
+
+  @media screen and (min-width: 768px) {
+    .collection-header-image.small {
+      height: 250px;
+    }
+
+    .collection-header-image.medium {
+      height: 400px;
+    }
+
+    .collection-header-image.large {
+      height: 500px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Collection Header",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_collection_image",
+      "label": "Show collection image",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_description",
+      "label": "Show collection description",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "collection_image_height",
+      "label": "Image height",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium"
+    }
+  ]
+}
+{% endschema %}

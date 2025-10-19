@@ -1,0 +1,64 @@
+{% comment %}
+  Cart page header section
+{% endcomment %}
+
+{%- liquid
+  assign show_continue_shopping = section.settings.show_continue_shopping | default: true
+  assign show_cart_note = section.settings.show_cart_note | default: true
+-%}
+
+<section class="cart-header bg-white border-b border-gray-200">
+  <div class="container mx-auto px-4 py-8">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
+          {{ 'general.cart.title' | t }}
+        </h1>
+        <p class="text-gray-600">
+          {{ 'general.cart.items_count' | t: count: cart.item_count }}
+        </p>
+      </div>
+
+      {% if show_continue_shopping %}
+        <div class="flex items-center gap-4">
+          <a
+            href="{{ routes.all_products_collection_url }}"
+            class="button button--secondary inline-flex items-center"
+          >
+            {% render 'icon', name: 'arrow-left', class: 'w-4 h-4 mr-2' %}
+            {{ 'general.cart.continue_shopping' | t }}
+          </a>
+        </div>
+      {% endif %}
+    </div>
+
+    {% if show_cart_note and cart.note != blank %}
+      <div class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-md">
+        <h3 class="text-sm font-medium text-blue-900 mb-1">Order Note</h3>
+        <p class="text-sm text-blue-700">{{ cart.note }}</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart Header",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_continue_shopping",
+      "label": "Show continue shopping button",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart_note",
+      "label": "Show cart note",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

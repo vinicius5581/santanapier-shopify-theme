@@ -1,0 +1,140 @@
+{% comment %}
+  Performance monitoring and optimization section
+{% endcomment %}
+
+{%- liquid
+  assign enable_performance_monitoring = section.settings.enable_performance_monitoring | default: true
+  assign enable_lazy_loading = section.settings.enable_lazy_loading | default: true
+  assign enable_preloading = section.settings.enable_preloading | default: true
+-%}
+
+{% if enable_performance_monitoring %}
+  <script>
+    // Performance monitoring
+    window.addEventListener('load', function () {
+      // Core Web Vitals monitoring
+      if ('web-vital' in window) {
+        // Largest Contentful Paint
+        new PerformanceObserver((entryList) => {
+          for (const entry of entryList.getEntries()) {
+            console.log('LCP:', entry.startTime);
+          }
+        }).observe({ entryTypes: ['largest-contentful-paint'] });
+
+        // First Input Delay
+        new PerformanceObserver((entryList) => {
+          for (const entry of entryList.getEntries()) {
+            console.log('FID:', entry.processingStart - entry.startTime);
+          }
+        }).observe({ entryTypes: ['first-input'] });
+
+        // Cumulative Layout Shift
+        new PerformanceObserver((entryList) => {
+          for (const entry of entryList.getEntries()) {
+            if (!entry.hadRecentInput) {
+              console.log('CLS:', entry.value);
+            }
+          }
+        }).observe({ entryTypes: ['layout-shift'] });
+      }
+    });
+  </script>
+{% endif %}
+
+{% if enable_lazy_loading %}
+  <script>
+    // Lazy loading implementation
+    if ('IntersectionObserver' in window) {
+      const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const img = entry.target;
+            img.src = img.dataset.src;
+            img.classList.remove('lazy');
+            img.classList.add('loaded');
+            observer.unobserve(img);
+          }
+        });
+      });
+
+      // Observe all lazy images
+      document.querySelectorAll('img[data-src]').forEach((img) => {
+        imageObserver.observe(img);
+      });
+    }
+  </script>
+{% endif %}
+
+{% if enable_preloading %}
+  <script>
+    // Preload critical resources
+    const preloadCriticalResources = () => {
+      // Preload critical CSS
+      const criticalCSS = document.createElement('link');
+      criticalCSS.rel = 'preload';
+      criticalCSS.href = '{{ "theme.css" | asset_url }}';
+      criticalCSS.as = 'style';
+      document.head.appendChild(criticalCSS);
+
+      // Preload critical fonts
+      const criticalFont = document.createElement('link');
+      criticalFont.rel = 'preload';
+      criticalFont.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
+      criticalFont.as = 'style';
+      document.head.appendChild(criticalFont);
+    };
+
+    // Run preloading
+    preloadCriticalResources();
+  </script>
+{% endif %}
+
+<style>
+  /* Lazy loading styles */
+  .lazy {
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .loaded {
+    opacity: 1;
+  }
+
+  /* Performance optimizations */
+  .lazy-load {
+    will-change: transform;
+  }
+
+  /* Critical CSS inlining */
+  .critical-css {
+    display: block;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Performance Monitor",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_performance_monitoring",
+      "label": "Enable performance monitoring",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_lazy_loading",
+      "label": "Enable lazy loading",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_preloading",
+      "label": "Enable resource preloading",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

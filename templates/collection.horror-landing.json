@@ -1,0 +1,65 @@
+{
+  "sections": {
+    "hero_slider": {
+      "type": "hero-slider",
+      "settings": {
+        "autoplay": true,
+        "autoplay_delay": 5000,
+        "show_dots": true,
+        "show_arrows": true
+      }
+    },
+    "featured_products": {
+      "type": "featured-products",
+      "settings": {
+        "heading": "Featured Horror Items",
+        "subheading": "Discover our most terrifying and thrilling collections",
+        "collection": "horror",
+        "products_to_show": 8,
+        "show_vendor": false,
+        "show_rating": true
+      }
+    },
+    "featured_subcollections": {
+      "type": "featured-collections",
+      "settings": {
+        "heading": "Horror Categories",
+        "subheading": "Explore different types of horror merchandise",
+        "collections": [
+          "horror-movies",
+          "horror-books",
+          "horror-toys",
+          "horror-costumes"
+        ],
+        "products_per_collection": 4
+      }
+    },
+    "best_sellers": {
+      "type": "featured-products",
+      "settings": {
+        "heading": "Best Selling Horror Items",
+        "subheading": "Our most popular horror merchandise",
+        "collection": "horror-best-sellers",
+        "products_to_show": 6,
+        "show_vendor": false,
+        "show_rating": true
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Stay Spooked",
+        "subheading": "Get the latest horror releases and exclusive frights",
+        "background_color": "bg-gray-900",
+        "text_color": "text-white"
+      }
+    }
+  },
+  "order": [
+    "hero_slider",
+    "featured_products",
+    "featured_subcollections",
+    "best_sellers",
+    "newsletter"
+  ]
+}

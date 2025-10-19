@@ -1,0 +1,177 @@
+{% comment %}
+  Cart items section
+{% endcomment %}
+
+{%- liquid
+  assign show_vendor = section.settings.show_vendor | default: false
+  assign show_sku = section.settings.show_sku | default: false
+  assign show_quantity_selector = section.settings.show_quantity_selector | default: true
+  assign show_remove_button = section.settings.show_remove_button | default: true
+-%}
+
+<section class="cart-items">
+  <div class="container mx-auto px-4 py-8">
+    {% if cart.items.size > 0 %}
+      <div class="space-y-6">
+        {% for item in cart.items %}
+          <div class="cart-item flex flex-col sm:flex-row gap-4 p-6 bg-white border border-gray-200 rounded-lg">
+            <!-- Product Image -->
+            <div class="flex-shrink-0">
+              <a href="{{ item.url }}" class="block">
+                <img
+                  src="{{ item.image | image_url: width: 120, height: 120 }}"
+                  alt="{{ item.title | escape }}"
+                  class="w-24 h-24 object-cover rounded-md"
+                >
+              </a>
+            </div>
+
+            <!-- Product Info -->
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                <div class="flex-1">
+                  <h3 class="text-lg font-medium text-gray-900 mb-2">
+                    <a href="{{ item.url }}" class="hover:text-primary-600 transition-colors">
+                      {{ item.title }}
+                    </a>
+                  </h3>
+
+                  {% if item.variant.title != 'Default Title' %}
+                    <p class="text-sm text-gray-600 mb-2">{{ item.variant.title }}</p>
+                  {% endif %}
+
+                  {% if show_vendor and item.vendor != blank %}
+                    <p class="text-sm text-gray-500 mb-2">{{ 'general.product.vendor' | t }}: {{ item.vendor }}</p>
+                  {% endif %}
+
+                  {% if show_sku and item.variant.sku != blank %}
+                    <p class="text-sm text-gray-500 mb-2">{{ 'general.product.sku' | t }}: {{ item.variant.sku }}</p>
+                  {% endif %}
+
+                  <!-- Properties -->
+                  {% if item.properties.size > 0 %}
+                    <div class="text-sm text-gray-600">
+                      {% for property in item.properties %}
+                        {% unless property.last == blank %}
+                          <div>
+                            <span class="font-medium">{{ property.first }}:</span>
+                            {{ property.last }}
+                          </div>
+                        {% endunless %}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+
+                <!-- Price and Actions -->
+                <div class="flex flex-col sm:items-end gap-4">
+                  <div class="text-right">
+                    <div class="text-lg font-semibold text-gray-900">${{ item.price | money_without_currency }}</div>
+                    {% if item.original_price > item.price %}
+                      <div class="text-sm text-gray-500 line-through">
+                        ${{ item.original_price | money_without_currency }}
+                      </div>
+                    {% endif %}
+                  </div>
+
+                  <div class="flex items-center gap-4">
+                    <!-- Quantity Selector -->
+                    {% if show_quantity_selector %}
+                      <div class="quantity-selector flex items-center border border-gray-300 rounded-md">
+                        <button
+                          class="quantity-decrease px-3 py-2 hover:bg-gray-50"
+                          data-line="{{ forloop.index }}"
+                          data-action="decrease"
+                          aria-label="Decrease quantity"
+                        >
+                          {% render 'icon', name: 'minus', class: 'w-4 h-4' %}
+                        </button>
+                        <input
+                          type="number"
+                          name="updates[{{ item.key }}]"
+                          value="{{ item.quantity }}"
+                          min="0"
+                          class="quantity-input w-16 text-center border-0 focus:ring-0"
+                          data-line="{{ forloop.index }}"
+                          aria-label="Quantity"
+                        >
+                        <button
+                          class="quantity-increase px-3 py-2 hover:bg-gray-50"
+                          data-line="{{ forloop.index }}"
+                          data-action="increase"
+                          aria-label="Increase quantity"
+                        >
+                          {% render 'icon', name: 'plus', class: 'w-4 h-4' %}
+                        </button>
+                      </div>
+                    {% endif %}
+
+                    <!-- Remove Button -->
+                    {% if show_remove_button %}
+                      <button
+                        class="remove-item-btn text-red-600 hover:text-red-800 text-sm font-medium"
+                        data-line="{{ forloop.index }}"
+                        data-item-key="{{ item.key }}"
+                        aria-label="Remove item"
+                      >
+                        {{ 'general.cart.remove' | t }}
+                      </button>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <!-- Empty Cart -->
+      <div class="text-center py-16">
+        <div class="max-w-md mx-auto">
+          <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"></path>
+          </svg>
+          <h3 class="text-lg font-medium text-gray-900 mb-2">{{ 'general.cart.empty' | t }}</h3>
+          <p class="text-gray-500 mb-6">Looks like you haven't added any items to your cart yet.</p>
+          <a href="{{ routes.all_products_collection_url }}" class="button button--primary">
+            {{ 'general.cart.continue_shopping' | t }}
+          </a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart Items",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show vendor",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sku",
+      "label": "Show SKU",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quantity_selector",
+      "label": "Show quantity selector",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_remove_button",
+      "label": "Show remove button",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,64 @@
+{
+  "sections": {
+    "hero_slider": {
+      "type": "hero-slider",
+      "settings": {
+        "autoplay": true,
+        "autoplay_delay": 5000,
+        "show_dots": true,
+        "show_arrows": true
+      }
+    },
+    "featured_collections": {
+      "type": "featured-collections",
+      "settings": {
+        "heading": "Shop by Category",
+        "subheading": "Discover our amazing product collections",
+        "collections": [
+          "toys",
+          "horror",
+          "hotwheels"
+        ],
+        "products_per_collection": 4
+      }
+    },
+    "featured_products": {
+      "type": "featured-products",
+      "settings": {
+        "heading": "Featured Products",
+        "subheading": "Handpicked just for you",
+        "collection": "featured",
+        "products_to_show": 8,
+        "show_vendor": false,
+        "show_rating": true
+      }
+    },
+    "best_sellers": {
+      "type": "featured-products",
+      "settings": {
+        "heading": "Best Sellers",
+        "subheading": "Our most popular items",
+        "collection": "best-sellers",
+        "products_to_show": 4,
+        "show_vendor": false,
+        "show_rating": true
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Stay in the Loop",
+        "subheading": "Get the latest updates and exclusive offers delivered to your inbox",
+        "background_color": "bg-gray-50",
+        "text_color": "text-gray-900"
+      }
+    }
+  },
+  "order": [
+    "hero_slider",
+    "featured_collections",
+    "featured_products",
+    "best_sellers",
+    "newsletter"
+  ]
+}

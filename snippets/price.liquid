@@ -1,0 +1,47 @@
+{% comment %}
+  Price display snippet with sale pricing and savings
+  Usage: {% render 'price', product: product %}
+{% endcomment %}
+
+{%- liquid
+  assign product = product | default: nil
+  assign variant = variant | default: product.selected_or_first_available_variant
+  assign show_compare_at = show_compare_at | default: true
+  assign show_savings = show_savings | default: true
+  assign price_class = price_class | default: ''
+  assign compare_price_class = compare_price_class | default: 'text-gray-500 line-through'
+  assign savings_class = savings_class | default: 'text-green-600 font-medium'
+-%}
+
+{% if product or variant %}
+  <div class="price-display {{ price_class }}">
+    {% if variant.compare_at_price > variant.price and show_compare_at %}
+      <!-- Sale pricing -->
+      <div class="flex items-center gap-2">
+        <span class="text-lg font-semibold text-primary-600">
+          ${{ variant.price | money_without_currency }}
+        </span>
+        <span class="text-sm {{ compare_price_class }}">
+          ${{ variant.compare_at_price | money_without_currency }}
+        </span>
+      </div>
+      
+      {% if show_savings %}
+        {% assign savings = variant.compare_at_price | minus: variant.price %}
+        {% assign savings_percentage = savings | times: 100 | divided_by: variant.compare_at_price %}
+        <p class="text-xs {{ savings_class }}">
+          Save ${{ savings | money_without_currency }} ({{ savings_percentage }}% off)
+        </p>
+      {% endif %}
+    {% else %}
+      <!-- Regular pricing -->
+      <span class="text-lg font-semibold text-gray-900">
+        {% if product.price_varies %}
+          From ${{ product.price_min | money_without_currency }}
+        {% else %}
+          ${{ variant.price | money_without_currency }}
+        {% endif %}
+      </span>
+    {% endif %}
+  </div>
+{% endif %}

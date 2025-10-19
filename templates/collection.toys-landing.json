@@ -1,0 +1,65 @@
+{
+  "sections": {
+    "hero_slider": {
+      "type": "hero-slider",
+      "settings": {
+        "autoplay": true,
+        "autoplay_delay": 5000,
+        "show_dots": true,
+        "show_arrows": true
+      }
+    },
+    "featured_products": {
+      "type": "featured-products",
+      "settings": {
+        "heading": "Featured Toys",
+        "subheading": "Discover our most popular toy collections",
+        "collection": "toys",
+        "products_to_show": 8,
+        "show_vendor": false,
+        "show_rating": true
+      }
+    },
+    "featured_subcollections": {
+      "type": "featured-collections",
+      "settings": {
+        "heading": "Shop by Age",
+        "subheading": "Find the perfect toys for every age group",
+        "collections": [
+          "toys-age-0-3",
+          "toys-age-4-8",
+          "toys-age-9-12",
+          "toys-age-13-plus"
+        ],
+        "products_per_collection": 4
+      }
+    },
+    "best_sellers": {
+      "type": "featured-products",
+      "settings": {
+        "heading": "Best Selling Toys",
+        "subheading": "Our most popular items this month",
+        "collection": "toys-best-sellers",
+        "products_to_show": 6,
+        "show_vendor": false,
+        "show_rating": true
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Stay Updated on New Toys",
+        "subheading": "Get the latest toy releases and exclusive offers",
+        "background_color": "bg-primary-50",
+        "text_color": "text-primary-900"
+      }
+    }
+  },
+  "order": [
+    "hero_slider",
+    "featured_products",
+    "featured_subcollections",
+    "best_sellers",
+    "newsletter"
+  ]
+}

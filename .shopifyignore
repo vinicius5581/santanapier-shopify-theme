@@ -1,0 +1,24 @@
+# Source files
+src/
+node_modules/
+package.json
+package-lock.json
+tsconfig.json
+tsconfig.node.json
+vite.config.ts
+tailwind.config.ts
+postcss.config.js
+
+# Development files
+.git/
+.gitignore
+README.md
+REQUIREMENTS.md
+THEME_CUSTOMIZATION.md
+
+# GitHub
+.github/
+
+# IDE
+.vscode/
+.idea/

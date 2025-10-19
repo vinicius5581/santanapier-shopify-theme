@@ -1,0 +1,60 @@
+{
+  "sections": {
+    "collection_header": {
+      "type": "collection-header",
+      "settings": {
+        "show_collection_image": true,
+        "show_collection_description": true,
+        "collection_image_height": "small"
+      }
+    },
+    "collection_filters": {
+      "type": "collection-filters",
+      "settings": {
+        "show_filters": true,
+        "show_sort": true,
+        "show_product_count": true,
+        "filters_to_show": [
+          "price",
+          "availability",
+          "product_type"
+        ]
+      }
+    },
+    "collection_products": {
+      "type": "collection-products",
+      "settings": {
+        "products_per_page": 20,
+        "show_vendor": false,
+        "show_rating": true,
+        "show_quick_add": true,
+        "grid_columns": 3
+      }
+    },
+    "collection_pagination": {
+      "type": "collection-pagination",
+      "settings": {
+        "show_page_numbers": true,
+        "show_prev_next": true
+      }
+    },
+    "related_collections": {
+      "type": "related-collections",
+      "settings": {
+        "heading": "More Toy Collections",
+        "show_collections": [
+          "toys-age-0-3",
+          "toys-age-4-8",
+          "toys-age-9-12"
+        ]
+      }
+    }
+  },
+  "order": [
+    "collection_header",
+    "collection_filters",
+    "collection_products",
+    "collection_pagination",
+    "related_collections"
+  ]
+}

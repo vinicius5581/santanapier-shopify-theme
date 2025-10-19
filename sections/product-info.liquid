@@ -1,0 +1,224 @@
+{% comment %}
+  Product information section with variants, price, and add to cart
+{% endcomment %}
+
+{%- liquid
+  assign show_vendor = section.settings.show_vendor | default: false
+  assign show_sku = section.settings.show_sku | default: false
+  assign show_rating = section.settings.show_rating | default: true
+  assign show_share_buttons = section.settings.show_share_buttons | default: true
+  assign show_pickup_availability = section.settings.show_pickup_availability | default: true
+-%}
+
+<section class="product-info">
+  <div class="container mx-auto px-4 py-8">
+    <div class="max-w-2xl">
+      <!-- Breadcrumbs -->
+      {% render 'breadcrumbs' %}
+
+      <!-- Product Title -->
+      <h1 class="product-title text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+        {{ product.title }}
+      </h1>
+
+      <!-- Vendor -->
+      {% if show_vendor and product.vendor != blank %}
+        <p class="product-vendor text-sm text-gray-600 mb-2">
+          {{ 'general.product.vendor' | t }}: {{ product.vendor }}
+        </p>
+      {% endif %}
+
+      <!-- SKU -->
+      {% if show_sku and product.selected_or_first_available_variant.sku != blank %}
+        <p class="product-sku text-sm text-gray-600 mb-4">
+          {{ 'general.product.sku' | t }}: {{ product.selected_or_first_available_variant.sku }}
+        </p>
+      {% endif %}
+
+      <!-- Rating -->
+      {% if show_rating %}
+        <div class="product-rating flex items-center mb-4">
+          <div class="flex items-center">
+            {% for i in (1..5) %}
+              <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+            {% endfor %}
+          </div>
+          <span class="text-sm text-gray-500 ml-2">({{ product.reviews_count | default: 0 }} reviews)</span>
+        </div>
+      {% endif %}
+
+      <!-- Price -->
+      <div class="product-price mb-6">
+        {% render 'price', product: product %}
+      </div>
+
+      <!-- Variants -->
+      {% unless product.has_only_default_variant %}
+        <div class="product-variants mb-6">
+          {% for option in product.options_with_values %}
+            <div class="variant-option mb-4">
+              <h3 class="text-sm font-medium text-gray-900 mb-2">{{ option.name }}</h3>
+              <div class="flex flex-wrap gap-2">
+                {% for value in option.values %}
+                  <button
+                    class="variant-option-btn px-4 py-2 border border-gray-300 rounded-md text-sm font-medium hover:border-primary-500 hover:text-primary-600 transition-colors {% if value == option.selected_value %}bg-primary-50 border-primary-500 text-primary-600{% endif %}"
+                    data-option-name="{{ option.name }}"
+                    data-option-value="{{ value }}"
+                  >
+                    {{ value }}
+                  </button>
+                {% endfor %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endunless %}
+
+      <!-- Quantity and Add to Cart -->
+      <div class="product-actions mb-6">
+        <div class="flex items-center gap-4 mb-4">
+          <div class="quantity-selector flex items-center border border-gray-300 rounded-md">
+            <button class="quantity-decrease px-3 py-2 hover:bg-gray-50" aria-label="Decrease quantity">
+              {% render 'icon', name: 'minus', class: 'w-4 h-4' %}
+            </button>
+            <input
+              type="number"
+              name="quantity"
+              value="1"
+              min="1"
+              class="quantity-input w-16 text-center border-0 focus:ring-0"
+              aria-label="Quantity"
+            >
+            <button class="quantity-increase px-3 py-2 hover:bg-gray-50" aria-label="Increase quantity">
+              {% render 'icon', name: 'plus', class: 'w-4 h-4' %}
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button
+            class="add-to-cart-btn button button--primary flex-1 py-3 text-lg font-medium"
+            {% unless product.available %}
+              disabled
+            {% endunless %}
+          >
+            {% if product.available %}
+              {{ 'general.product.add_to_cart' | t }}
+            {% else %}
+              {{ 'general.product.sold_out' | t }}
+            {% endif %}
+          </button>
+
+          <button
+            class="buy-now-btn button button--secondary flex-1 py-3 text-lg font-medium"
+            {% unless product.available %}
+              disabled
+            {% endunless %}
+          >
+            {{ 'general.product.buy_now' | t }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Pickup Availability -->
+      {% if show_pickup_availability %}
+        <div class="pickup-availability mb-6">
+          <div class="flex items-center gap-2 text-sm text-gray-600">
+            <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+            </svg>
+            <span>Available for pickup at select locations</span>
+          </div>
+        </div>
+      {% endif %}
+
+      <!-- Share Buttons -->
+      {% if show_share_buttons %}
+        <div class="product-share">
+          <h3 class="text-sm font-medium text-gray-900 mb-2">{{ 'general.product.share' | t }}</h3>
+          <div class="flex space-x-2">
+            <button
+              class="share-button p-2 text-gray-400 hover:text-primary-600 transition-colors"
+              data-platform="facebook"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </button>
+            <button
+              class="share-button p-2 text-gray-400 hover:text-primary-600 transition-colors"
+              data-platform="twitter"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+              </svg>
+            </button>
+            <button
+              class="share-button p-2 text-gray-400 hover:text-primary-600 transition-colors"
+              data-platform="pinterest"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 6.62 5.367 11.987 11.988 11.987s11.987-5.367 11.987-11.987C24.014 5.367 18.647.001 12.017.001zM8.449 16.988c-1.297 0-2.448-.49-3.323-1.297C4.198 14.895 3.708 13.744 3.708 12.447s.49-2.448 1.297-3.323c.875-.807 2.026-1.297 3.323-1.297s2.448.49 3.323 1.297c.807.875 1.297 2.026 1.297 3.323s-.49 2.448-1.297 3.323c-.875.807-2.026 1.297-3.323 1.297zm7.718-1.297c-.875.807-2.026 1.297-3.323 1.297s-2.448-.49-3.323-1.297c-.807-.875-1.297-2.026-1.297-3.323s.49-2.448 1.297-3.323c.875-.807 2.026-1.297 3.323-1.297s2.448.49 3.323 1.297c.807.875 1.297 2.026 1.297 3.323s-.49 2.448-1.297 3.323z"/>
+              </svg>
+            </button>
+            <button
+              class="share-button p-2 text-gray-400 hover:text-primary-600 transition-colors"
+              data-platform="copy"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- Product JSON for JavaScript -->
+<script type="application/json" id="ProductJson-{{ section.id }}">
+  {{ product | json }}
+</script>
+
+{% schema %}
+{
+  "name": "Product Info",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show vendor",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sku",
+      "label": "Show SKU",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show rating",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_share_buttons",
+      "label": "Show share buttons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pickup_availability",
+      "label": "Show pickup availability",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

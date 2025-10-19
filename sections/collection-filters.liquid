@@ -1,0 +1,308 @@
+{% comment %}
+  Collection filters and sorting section
+{% endcomment %}
+
+{%- liquid
+  assign show_filters = section.settings.show_filters
+  assign show_sort = section.settings.show_sort
+  assign show_product_count = section.settings.show_product_count
+  assign filters_to_show = section.settings.filters_to_show
+-%}
+
+<section class="collection-filters bg-white border-b border-gray-200 sticky top-16 z-30">
+  <div class="container mx-auto px-4 py-4">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <!-- Product Count -->
+      {% if show_product_count %}
+        <div class="flex items-center gap-4">
+          <p class="text-sm text-gray-600">
+            {{ 'general.collection.products_count' | t: count: collection.products.size }}
+          </p>
+          {% if collection.products.size > 0 %}
+            <span class="text-xs text-gray-400">•</span>
+            <p class="text-sm text-gray-600">
+              {{
+                'general.collection.showing'
+                | t: count: paginate.current_page
+                | times: paginate.page_size
+                | minus: paginate.page_size
+                | plus: 1
+              -}}
+              -{{ paginate.current_page | times: paginate.page_size | at_most: collection.products.size }} of
+              {{ collection.products.size }}
+            </p>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      <!-- Filters and Sort -->
+      <div class="flex flex-col sm:flex-row gap-4">
+        <!-- Filters Toggle (Mobile) -->
+        {% if show_filters %}
+          <button class="filters-toggle lg:hidden flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">
+            {% render 'icon', name: 'filter', class: 'w-4 h-4' %}
+            Filters
+            <span class="filter-count-badge hidden bg-primary-600 text-white text-xs rounded-full px-2 py-1"></span>
+          </button>
+        {% endif %}
+
+        <!-- Sort Dropdown -->
+        {% if show_sort %}
+          <div class="sort-dropdown">
+            <label for="sort-select" class="sr-only">{{ 'general.collection.sort_by' | t }}</label>
+            <select
+              id="sort-select"
+              name="sort_by"
+              class="collection-sort w-full sm:w-auto px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+            >
+              <option
+                value="relevance"
+                {% if collection.sort_by == 'relevance' %}
+                  selected
+                {% endif %}
+              >
+                {{ 'general.collection.sort_by.relevance' | t }}
+              </option>
+              <option
+                value="best-selling"
+                {% if collection.sort_by == 'best-selling' %}
+                  selected
+                {% endif %}
+              >
+                {{ 'general.collection.sort_by.best_selling' | t }}
+              </option>
+              <option
+                value="title-ascending"
+                {% if collection.sort_by == 'title-ascending' %}
+                  selected
+                {% endif %}
+              >
+                {{ 'general.collection.sort_by.title_ascending' | t }}
+              </option>
+              <option
+                value="title-descending"
+                {% if collection.sort_by == 'title-descending' %}
+                  selected
+                {% endif %}
+              >
+                {{ 'general.collection.sort_by.title_descending' | t }}
+              </option>
+              <option
+                value="price-ascending"
+                {% if collection.sort_by == 'price-ascending' %}
+                  selected
+                {% endif %}
+              >
+                {{ 'general.collection.sort_by.price_ascending' | t }}
+              </option>
+              <option
+                value="price-descending"
+                {% if collection.sort_by == 'price-descending' %}
+                  selected
+                {% endif %}
+              >
+                {{ 'general.collection.sort_by.price_descending' | t }}
+              </option>
+              <option
+                value="created-ascending"
+                {% if collection.sort_by == 'created-ascending' %}
+                  selected
+                {% endif %}
+              >
+                {{ 'general.collection.sort_by.created_ascending' | t }}
+              </option>
+              <option
+                value="created-descending"
+                {% if collection.sort_by == 'created-descending' %}
+                  selected
+                {% endif %}
+              >
+                {{ 'general.collection.sort_by.created_descending' | t }}
+              </option>
+            </select>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Filters Panel (Mobile) -->
+    {% if show_filters %}
+      <div class="filters-panel hidden lg:block mt-4 pt-4 border-t border-gray-200">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Price Filter -->
+          {% if filters_to_show contains 'price' %}
+            <div class="filter-group">
+              <h3 class="text-sm font-medium text-gray-900 mb-3">Price Range</h3>
+              <div class="flex items-center gap-2">
+                <input
+                  type="number"
+                  name="filter.price.min"
+                  placeholder="Min"
+                  class="price-filter-min w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                  value="{{ current_tags | where: 'price' | first | split: '-' | first }}"
+                >
+                <span class="text-gray-500">to</span>
+                <input
+                  type="number"
+                  name="filter.price.max"
+                  placeholder="Max"
+                  class="price-filter-max w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                  value="{{ current_tags | where: 'price' | first | split: '-' | last }}"
+                >
+              </div>
+            </div>
+          {% endif %}
+
+          <!-- Availability Filter -->
+          {% if filters_to_show contains 'availability' %}
+            <div class="filter-group">
+              <h3 class="text-sm font-medium text-gray-900 mb-3">Availability</h3>
+              <div class="space-y-2">
+                <label class="flex items-center">
+                  <input
+                    type="checkbox"
+                    name="filter.availability"
+                    value="in_stock"
+                    class="filter-checkbox rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                    {% if current_tags contains 'in_stock' %}
+                      checked
+                    {% endif %}
+                  >
+                  <span class="ml-2 text-sm text-gray-700">In Stock</span>
+                </label>
+                <label class="flex items-center">
+                  <input
+                    type="checkbox"
+                    name="filter.availability"
+                    value="out_of_stock"
+                    class="filter-checkbox rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                    {% if current_tags contains 'out_of_stock' %}
+                      checked
+                    {% endif %}
+                  >
+                  <span class="ml-2 text-sm text-gray-700">Out of Stock</span>
+                </label>
+              </div>
+            </div>
+          {% endif %}
+
+          <!-- Product Type Filter -->
+          {% if filters_to_show contains 'product_type' %}
+            <div class="filter-group">
+              <h3 class="text-sm font-medium text-gray-900 mb-3">Product Type</h3>
+              <div class="space-y-2 max-h-32 overflow-y-auto">
+                {% for product_type in collection.all_types %}
+                  <label class="flex items-center">
+                    <input
+                      type="checkbox"
+                      name="filter.product_type"
+                      value="{{ product_type | escape }}"
+                      class="filter-checkbox rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                      {% if current_tags contains product_type %}
+                        checked
+                      {% endif %}
+                    >
+                    <span class="ml-2 text-sm text-gray-700">{{ product_type }}</span>
+                    <span class="filter-count ml-auto text-xs text-gray-500"
+                      >({{ collection.products | where: 'type', product_type | size }})</span
+                    >
+                  </label>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+
+          <!-- Vendor Filter -->
+          {% if filters_to_show contains 'vendor' %}
+            <div class="filter-group">
+              <h3 class="text-sm font-medium text-gray-900 mb-3">Brand</h3>
+              <div class="space-y-2 max-h-32 overflow-y-auto">
+                {% for vendor in collection.all_vendors %}
+                  <label class="flex items-center">
+                    <input
+                      type="checkbox"
+                      name="filter.vendor"
+                      value="{{ vendor | escape }}"
+                      class="filter-checkbox rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                      {% if current_tags contains vendor %}
+                        checked
+                      {% endif %}
+                    >
+                    <span class="ml-2 text-sm text-gray-700">{{ vendor }}</span>
+                    <span class="filter-count ml-auto text-xs text-gray-500"
+                      >({{ collection.products | where: 'vendor', vendor | size }})</span
+                    >
+                  </label>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+        </div>
+
+        <!-- Filter Actions -->
+        <div class="flex items-center justify-between mt-6 pt-4 border-t border-gray-200">
+          <button class="clear-filters-btn text-sm text-gray-600 hover:text-primary-600">
+            {{ 'general.collection.clear_filters' | t }}
+          </button>
+          <div class="flex items-center gap-2">
+            <button class="apply-filters-btn lg:hidden button button--primary text-sm">Apply Filters</button>
+            <button class="close-filters-btn lg:hidden button button--secondary text-sm">Close</button>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Filters",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_filters",
+      "label": "Show filters",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sort",
+      "label": "Show sort options",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_count",
+      "label": "Show product count",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "filters_to_show",
+      "label": "Filters to display",
+      "options": [
+        {
+          "value": "price",
+          "label": "Price"
+        },
+        {
+          "value": "availability",
+          "label": "Availability"
+        },
+        {
+          "value": "product_type",
+          "label": "Product Type"
+        },
+        {
+          "value": "vendor",
+          "label": "Brand"
+        }
+      ],
+      "default": ["price", "availability", "product_type"],
+      "multiple": true
+    }
+  ]
+}
+{% endschema %}

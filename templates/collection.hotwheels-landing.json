@@ -1,0 +1,65 @@
+{
+  "sections": {
+    "hero_slider": {
+      "type": "hero-slider",
+      "settings": {
+        "autoplay": true,
+        "autoplay_delay": 5000,
+        "show_dots": true,
+        "show_arrows": true
+      }
+    },
+    "featured_products": {
+      "type": "featured-products",
+      "settings": {
+        "heading": "Featured Hot Wheels",
+        "subheading": "Discover our most exciting die-cast car collections",
+        "collection": "hotwheels",
+        "products_to_show": 8,
+        "show_vendor": false,
+        "show_rating": true
+      }
+    },
+    "featured_subcollections": {
+      "type": "featured-collections",
+      "settings": {
+        "heading": "Hot Wheels Series",
+        "subheading": "Explore different Hot Wheels collections and series",
+        "collections": [
+          "hotwheels-premium",
+          "hotwheels-mainline",
+          "hotwheels-collectors",
+          "hotwheels-tracks"
+        ],
+        "products_per_collection": 4
+      }
+    },
+    "best_sellers": {
+      "type": "featured-products",
+      "settings": {
+        "heading": "Best Selling Hot Wheels",
+        "subheading": "Our most popular die-cast cars",
+        "collection": "hotwheels-best-sellers",
+        "products_to_show": 6,
+        "show_vendor": false,
+        "show_rating": true
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Stay in the Fast Lane",
+        "subheading": "Get the latest Hot Wheels releases and exclusive cars",
+        "background_color": "bg-red-50",
+        "text_color": "text-red-900"
+      }
+    }
+  },
+  "order": [
+    "hero_slider",
+    "featured_products",
+    "featured_subcollections",
+    "best_sellers",
+    "newsletter"
+  ]
+}

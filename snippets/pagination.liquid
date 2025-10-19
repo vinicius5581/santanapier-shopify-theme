@@ -1,0 +1,115 @@
+{% comment %}
+  Pagination snippet for collections and search results
+  Usage: {% render 'pagination', paginate: paginate %}
+{% endcomment %}
+
+{%- liquid
+  assign paginate = paginate | default: nil
+  assign show_info = show_info | default: true
+  assign show_prev_next = show_prev_next | default: true
+  assign max_pages = max_pages | default: 5
+-%}
+
+{% if paginate and paginate.pages > 1 %}
+  <nav class="pagination" aria-label="Pagination">
+    {% if show_info %}
+      <div class="pagination-info text-center text-sm text-gray-500 mb-4">
+        {{ 'general.pagination.page' | t: current: paginate.current_page, total: paginate.pages }}
+        {% if paginate.items > 0 %}
+          <span class="block mt-1">
+            {{ 'general.pagination.showing' | t: count: paginate.items, total: paginate.total_items }}
+          </span>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="flex justify-center items-center space-x-1">
+      <!-- Previous Button -->
+      {% if show_prev_next and paginate.previous %}
+        <a href="{{ paginate.previous.url }}" 
+           class="pagination-link pagination-link--prev px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 hover:text-primary-600 transition-colors"
+           aria-label="{{ 'general.pagination.previous' | t }}">
+          {% render 'icon', name: 'arrow-left', class: 'w-4 h-4' %}
+          <span class="ml-1">{{ 'general.pagination.previous' | t }}</span>
+        </a>
+      {% elsif show_prev_next %}
+        <span class="pagination-link pagination-link--prev-disabled px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 rounded-md cursor-not-allowed">
+          {% render 'icon', name: 'arrow-left', class: 'w-4 h-4' %}
+          <span class="ml-1">{{ 'general.pagination.previous' | t }}</span>
+        </span>
+      {% endif %}
+
+      <!-- Page Numbers -->
+      {% assign start_page = paginate.current_page | minus: 2 %}
+      {% assign end_page = paginate.current_page | plus: 2 %}
+      
+      {% if start_page < 1 %}
+        {% assign start_page = 1 %}
+        {% assign end_page = 5 %}
+      {% endif %}
+      
+      {% if end_page > paginate.pages %}
+        {% assign end_page = paginate.pages %}
+        {% assign start_page = paginate.pages | minus: 4 %}
+        {% if start_page < 1 %}
+          {% assign start_page = 1 %}
+        {% endif %}
+      {% endif %}
+
+      <!-- First page -->
+      {% if start_page > 1 %}
+        <a href="{{ paginate.parts[0].url }}" 
+           class="pagination-link px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 hover:text-primary-600 transition-colors">
+          1
+        </a>
+        {% if start_page > 2 %}
+          <span class="px-3 py-2 text-sm text-gray-500">...</span>
+        {% endif %}
+      {% endif %}
+
+      <!-- Page numbers -->
+      {% for part in paginate.parts %}
+        {% if part.is_link %}
+          {% if forloop.index >= start_page and forloop.index <= end_page %}
+            <a href="{{ part.url }}" 
+               class="pagination-link px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 hover:text-primary-600 transition-colors">
+              {{ part.title }}
+            </a>
+          {% endif %}
+        {% else %}
+          {% if forloop.index >= start_page and forloop.index <= end_page %}
+            <span class="pagination-link pagination-link--current px-3 py-2 text-sm font-medium text-white bg-primary-600 border border-primary-600 rounded-md">
+              {{ part.title }}
+            </span>
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+
+      <!-- Last page -->
+      {% if end_page < paginate.pages %}
+        {% if end_page < paginate.pages | minus: 1 %}
+          <span class="px-3 py-2 text-sm text-gray-500">...</span>
+        {% endif %}
+        <a href="{{ paginate.parts.last.url }}" 
+           class="pagination-link px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 hover:text-primary-600 transition-colors">
+          {{ paginate.pages }}
+        </a>
+      {% endif %}
+
+      <!-- Next Button -->
+      {% if show_prev_next and paginate.next %}
+        <a href="{{ paginate.next.url }}" 
+           class="pagination-link pagination-link--next px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 hover:text-primary-600 transition-colors"
+           aria-label="{{ 'general.pagination.next' | t }}">
+          <span class="mr-1">{{ 'general.pagination.next' | t }}</span>
+          {% render 'icon', name: 'arrow-right', class: 'w-4 h-4' %}
+        </a>
+      {% elsif show_prev_next %}
+        <span class="pagination-link pagination-link--next-disabled px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 rounded-md cursor-not-allowed">
+          <span class="mr-1">{{ 'general.pagination.next' | t }}</span>
+          {% render 'icon', name: 'arrow-right', class: 'w-4 h-4' %}
+        </span>
+      {% endif %}
+    </div>
+  </nav>
+{% endif %}

@@ -1,0 +1,92 @@
+{% comment %}
+  Breadcrumb navigation snippet
+  Usage: {% render 'breadcrumbs' %}
+{% endcomment %}
+
+{%- liquid
+  assign breadcrumb_separator = '›'
+  assign show_home = show_home | default: true
+-%}
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol class="flex items-center space-x-2 text-sm text-gray-500">
+    {% if show_home %}
+      <li>
+        <a href="{{ routes.root_url }}" class="hover:text-primary-600 transition-colors">
+          {{ 'general.breadcrumbs.home' | t }}
+        </a>
+      </li>
+    {% endif %}
+
+    {% if template contains 'product' %}
+      <li class="flex items-center">
+        <span class="mx-2">{{ breadcrumb_separator }}</span>
+        {% if collection %}
+          <a href="{{ collection.url }}" class="hover:text-primary-600 transition-colors">
+            {{ collection.title }}
+          </a>
+        {% else %}
+          <a href="{{ routes.all_products_collection_url }}" class="hover:text-primary-600 transition-colors">
+            {{ 'general.navigation.products' | t }}
+          </a>
+        {% endif %}
+      </li>
+      <li class="flex items-center">
+        <span class="mx-2">{{ breadcrumb_separator }}</span>
+        <span class="text-gray-900 font-medium">{{ product.title }}</span>
+      </li>
+
+    {% elsif template contains 'collection' %}
+      <li class="flex items-center">
+        <span class="mx-2">{{ breadcrumb_separator }}</span>
+        <span class="text-gray-900 font-medium">{{ collection.title }}</span>
+      </li>
+
+    {% elsif template contains 'page' %}
+      <li class="flex items-center">
+        <span class="mx-2">{{ breadcrumb_separator }}</span>
+        <span class="text-gray-900 font-medium">{{ page.title }}</span>
+      </li>
+
+    {% elsif template contains 'blog' %}
+      <li class="flex items-center">
+        <span class="mx-2">{{ breadcrumb_separator }}</span>
+        <a href="{{ blog.url }}" class="hover:text-primary-600 transition-colors">
+          {{ blog.title }}
+        </a>
+      </li>
+      {% if article %}
+        <li class="flex items-center">
+          <span class="mx-2">{{ breadcrumb_separator }}</span>
+          <span class="text-gray-900 font-medium">{{ article.title }}</span>
+        </li>
+      {% endif %}
+
+    {% elsif template contains 'search' %}
+      <li class="flex items-center">
+        <span class="mx-2">{{ breadcrumb_separator }}</span>
+        <span class="text-gray-900 font-medium">
+          {{ 'general.search.results_for' | t: terms: search.terms }}
+        </span>
+      </li>
+
+    {% elsif template contains 'cart' %}
+      <li class="flex items-center">
+        <span class="mx-2">{{ breadcrumb_separator }}</span>
+        <span class="text-gray-900 font-medium">{{ 'general.cart.title' | t }}</span>
+      </li>
+
+    {% elsif template contains 'customers' %}
+      <li class="flex items-center">
+        <span class="mx-2">{{ breadcrumb_separator }}</span>
+        <span class="text-gray-900 font-medium">{{ 'general.navigation.account' | t }}</span>
+      </li>
+
+    {% elsif template contains '404' %}
+      <li class="flex items-center">
+        <span class="mx-2">{{ breadcrumb_separator }}</span>
+        <span class="text-gray-900 font-medium">{{ 'general.404.title' | t }}</span>
+      </li>
+    {% endif %}
+  </ol>
+</nav>

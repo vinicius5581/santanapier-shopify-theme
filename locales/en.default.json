@@ -1,0 +1,126 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_text": "Skip to content",
+      "close": "Close",
+      "menu": "Menu",
+      "search": "Search",
+      "cart": "Cart",
+      "account": "Account",
+      "loading": "Loading...",
+      "error": "Error",
+      "success": "Success"
+    },
+    "navigation": {
+      "home": "Home",
+      "products": "Products",
+      "collections": "Collections",
+      "about": "About",
+      "contact": "Contact",
+      "search": "Search",
+      "account": "Account",
+      "cart": "Cart",
+      "menu": "Menu"
+    },
+    "search": {
+      "placeholder": "Search products...",
+      "no_results": "No products found",
+      "results_count": "{{ count }} result",
+      "results_count_plural": "{{ count }} results"
+    },
+    "cart": {
+      "title": "Shopping Cart",
+      "empty": "Your cart is empty",
+      "subtotal": "Subtotal",
+      "total": "Total",
+      "checkout": "Checkout",
+      "continue_shopping": "Continue Shopping",
+      "remove": "Remove",
+      "quantity": "Quantity",
+      "add_to_cart": "Add to Cart",
+      "buy_now": "Buy Now",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable"
+    },
+    "product": {
+      "price": "Price",
+      "compare_at_price": "Compare at price",
+      "sale": "Sale",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "vendor": "Vendor",
+      "sku": "SKU",
+      "quantity": "Quantity",
+      "add_to_cart": "Add to Cart",
+      "buy_now": "Buy Now",
+      "description": "Description",
+      "features": "Features",
+      "you_might_also_like": "You might also like",
+      "share": "Share",
+      "reviews": "Reviews",
+      "write_review": "Write a review"
+    },
+    "collection": {
+      "all_products": "All Products",
+      "filter": "Filter",
+      "sort": "Sort",
+      "clear_filters": "Clear filters",
+      "no_products": "No products found",
+      "products_count": "{{ count }} product",
+      "products_count_plural": "{{ count }} products",
+      "sort_by": {
+        "relevance": "Relevance",
+        "best_selling": "Best Selling",
+        "title_ascending": "A-Z",
+        "title_descending": "Z-A",
+        "price_ascending": "Price: Low to High",
+        "price_descending": "Price: High to Low",
+        "created_ascending": "Oldest",
+        "created_descending": "Newest"
+      }
+    },
+    "footer": {
+      "newsletter": {
+        "heading": "Stay Updated",
+        "description": "Subscribe to our newsletter for the latest updates and exclusive offers.",
+        "placeholder": "Enter your email",
+        "button": "Subscribe",
+        "success": "Thank you for subscribing!",
+        "error": "Please enter a valid email address"
+      },
+      "links": {
+        "about": "About Us",
+        "contact": "Contact",
+        "shipping": "Shipping",
+        "returns": "Returns",
+        "privacy": "Privacy Policy",
+        "terms": "Terms of Service",
+        "faq": "FAQ"
+      }
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {{ current }} of {{ total }}"
+    },
+    "breadcrumbs": {
+      "home": "Home"
+    },
+    "forms": {
+      "email": "Email",
+      "password": "Password",
+      "submit": "Submit",
+      "cancel": "Cancel",
+      "save": "Save",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "errors": {
+      "general": "Something went wrong. Please try again.",
+      "network": "Network error. Please check your connection.",
+      "required": "This field is required",
+      "email": "Please enter a valid email address",
+      "password": "Password must be at least 8 characters"
+    }
+  }
+}

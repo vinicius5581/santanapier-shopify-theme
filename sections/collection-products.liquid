@@ -1,0 +1,87 @@
+{% comment %}
+  Collection products grid section
+{% endcomment %}
+
+{%- liquid
+  assign products_per_page = section.settings.products_per_page | default: 24
+  assign show_vendor = section.settings.show_vendor | default: false
+  assign show_rating = section.settings.show_rating | default: true
+  assign show_quick_add = section.settings.show_quick_add | default: true
+  assign grid_columns = section.settings.grid_columns | default: 4
+-%}
+
+<section class="collection-products section-padding">
+  <div class="container mx-auto px-4">
+    {% if collection.products.size > 0 %}
+      <div class="collection-products-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-{{ grid_columns }} gap-6">
+        {% for product in collection.products %}
+          <div class="product-card-wrapper">
+            {% render 'product-card',
+              product: product,
+              show_vendor: show_vendor,
+              show_rating: show_rating,
+              show_quick_add: show_quick_add
+            %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="text-center py-12">
+        <div class="max-w-md mx-auto">
+          <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
+          </svg>
+          <h3 class="text-lg font-medium text-gray-900 mb-2">No products found</h3>
+          <p class="text-gray-500 mb-6">Try adjusting your filters or search terms.</p>
+          <a href="{{ collection.url }}" class="button button--primary"> View All Products </a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Products",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 12,
+      "max": 48,
+      "step": 6,
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "grid_columns",
+      "label": "Products per row",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show vendor",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show rating",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "label": "Show quick add button",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

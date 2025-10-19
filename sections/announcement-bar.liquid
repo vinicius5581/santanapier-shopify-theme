@@ -1,0 +1,50 @@
+{% comment %}
+  Announcement bar section for promotional messages
+{% endcomment %}
+
+{%- liquid
+  assign enabled = settings.announcement_enabled | default: true
+  assign text = settings.announcement_text | default: 'Free shipping on orders over $50!'
+  assign link = settings.announcement_link
+-%}
+
+{% if enabled and text != blank %}
+  <div class="announcement-bar bg-primary-600 text-white text-center py-2 px-4">
+    <div class="container mx-auto">
+      {% if link != blank %}
+        <a href="{{ link }}" class="block hover:opacity-90 transition-opacity">
+          <p class="text-sm font-medium">{{ text }}</p>
+        </a>
+      {% else %}
+        <p class="text-sm font-medium">{{ text }}</p>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Enable announcement bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Announcement text",
+      "default": "Free shipping on orders over $50!"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Announcement link"
+    }
+  ]
+}
+{% endschema %}

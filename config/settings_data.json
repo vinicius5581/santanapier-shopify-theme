@@ -1,0 +1,33 @@
+{
+  "current": {
+    "color_primary": "#0ea5e9",
+    "color_secondary": "#eab308",
+    "color_accent": "#ec4899",
+    "color_text": "#1f2937",
+    "color_text_light": "#6b7280",
+    "color_background": "#ffffff",
+    "font_heading": "playfair_display_n4",
+    "font_body": "inter_n4",
+    "font_size_base": 16,
+    "logo_width": 150,
+    "announcement_enabled": true,
+    "announcement_text": "Free shipping on orders over $50!",
+    "announcement_link": "",
+    "footer_newsletter_heading": "Stay Updated",
+    "footer_newsletter_text": "Subscribe to our newsletter for the latest updates and exclusive offers.",
+    "product_show_vendor": false,
+    "product_show_sku": false,
+    "product_show_quantity_selector": true,
+    "product_show_share_buttons": true,
+    "all_sales_final": true,
+    "all_sales_final_text": "All sales are final. No returns or exchanges.",
+    "products_per_page": 24,
+    "collection_show_filters": true,
+    "collection_show_sort": true,
+    "social_facebook": "",
+    "social_instagram": "",
+    "social_twitter": "",
+    "social_youtube": "",
+    "social_tiktok": ""
+  }
+}
